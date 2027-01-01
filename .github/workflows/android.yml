@@ -10,8 +10,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download source
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract Android project
+        run: |
+          unzip -q AOT-VK439-Android-Vulkan-APK-project.zip -d /tmp/aot
+          cp -a /tmp/aot/AOT-VK439-Android/. .
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -27,7 +32,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install build tools
+      - name: Install Android tools
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
